@@ -4,17 +4,23 @@ name: kvs-notify
 # parsing and SNS publish implementation tracks the reviewed demos default branch.
 on:
   pull_request_target:
-    types: [opened, ready_for_review, reopened]
+    types: [opened, ready_for_review, reopened, synchronize]
+  issue_comment:
+    types: [created, edited, deleted]
   issues:
     types: [opened]
 
 permissions:
   contents: read
+  pull-requests: read
   id-token: write
 
 jobs:
   notify:
-    if: ${{ github.event.repository.fork == false }}
+    if: >-
+      github.event.repository.fork == false &&
+      github.event.sender.type != 'Bot' &&
+      (github.event_name != 'issue_comment' || github.event.issue.pull_request != null)
     environment: kvs-notify
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -39,5 +45,6 @@ jobs:
 
       - name: Publish event
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           TOPIC_ARN: ${{ secrets.KVS_NOTIFY_TOPIC_ARN }}
         run: bash kvs-notify-shared/.github/scripts/kvs-notify/publish-event.sh
