@@ -47,4 +47,4 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           TOPIC_ARN: ${{ secrets.KVS_NOTIFY_TOPIC_ARN }}
-        run: bash kvs-notify-shared/.github/scripts/kvs-notify/publish-event.sh
+        run: python3 kvs-notify-shared/.github/scripts/kvs-notify/publish_event.py
