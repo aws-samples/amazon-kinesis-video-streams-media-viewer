@@ -12,7 +12,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
   id-token: write
 
 jobs:
@@ -45,6 +44,5 @@ jobs:
 
       - name: Publish event
         env:
-          GITHUB_TOKEN: ${{ github.token }}
           TOPIC_ARN: ${{ secrets.KVS_NOTIFY_TOPIC_ARN }}
         run: python3 kvs-notify-shared/.github/scripts/kvs-notify/publish_event.py
