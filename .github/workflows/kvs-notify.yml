@@ -35,6 +35,12 @@ jobs:
           path: kvs-notify-shared
           persist-credentials: false
 
+      # Pin the interpreter so a runner image update cannot change the publisher's Python version.
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
